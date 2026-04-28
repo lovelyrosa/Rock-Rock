@@ -1,0 +1,202 @@
+/* pages/crag-detail/crag-detail.wxss */
+
+/* Hero 图片 */
+.hero-image {
+  width: 100%;
+  height: 480rpx;
+  background: #E0E0E0;
+}
+
+/* 岩场信息卡片 */
+.info-card {
+  background: #FFFFFF;
+  padding: 40rpx 32rpx;
+  margin: -80rpx 32rpx 24rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.12);
+  position: relative;
+}
+
+.crag-name {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.location-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.location-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 8rpx;
+}
+
+.location-text {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.stats-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.stat {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.offline-badge {
+  padding: 6rpx 16rpx;
+  background: rgba(46, 204, 113, 0.1);
+  border-radius: 8rpx;
+}
+
+.offline-badge text {
+  font-size: 22rpx;
+  color: #2ECC71;
+}
+
+.download-btn {
+  position: absolute;
+  right: 32rpx;
+  bottom: 32rpx;
+  display: flex;
+  align-items: center;
+  padding: 12rpx 24rpx;
+  background: #F26634;
+  border-radius: 48rpx;
+  box-shadow: 0 4rpx 12rpx rgba(242, 102, 52, 0.3);
+}
+
+.download-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 8rpx;
+}
+
+.download-btn text {
+  font-size: 26rpx;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+/* 场地Tabs */
+.sector-tabs {
+  background: #FFFFFF;
+  padding: 24rpx 0;
+  margin-bottom: 16rpx;
+}
+
+.tabs-scroll {
+  white-space: nowrap;
+  padding: 0 32rpx;
+}
+
+.tab-item {
+  display: inline-block;
+  padding: 16rpx 32rpx;
+  margin-right: 16rpx;
+  border-radius: 48rpx;
+  font-size: 28rpx;
+  color: #666666;
+  background: #F5F5F5;
+  transition: all 0.3s;
+}
+
+.tab-item.active {
+  background: rgba(242, 102, 52, 0.1);
+  color: #F26634;
+  font-weight: 500;
+}
+
+/* 路线列表区域 */
+.routes-section {
+  background: #FFFFFF;
+  padding: 32rpx 32rpx 120rpx;
+}
+
+.section-title {
+  margin-bottom: 24rpx;
+}
+
+.section-title text {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.routes-list {
+  /* 路线列表容器 */
+}
+
+.route-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.route-card:last-child {
+  border-bottom: none;
+}
+
+.route-image {
+  width: 152rpx;
+  height: 152rpx;
+  border-radius: 12rpx;
+  background: #E0E0E0;
+  flex-shrink: 0;
+}
+
+.route-content {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.route-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 12rpx;
+}
+
+.route-info {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.difficulty-tag {
+  padding: 6rpx 16rpx;
+  background: rgba(242, 102, 52, 0.1);
+  border-radius: 8rpx;
+}
+
+.difficulty-tag text {
+  font-size: 22rpx;
+  color: #F26634;
+  font-weight: 500;
+}
+
+.route-stat {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.arrow {
+  position: absolute;
+  right: 0;
+  font-size: 48rpx;
+  color: #DDDDDD;
+}

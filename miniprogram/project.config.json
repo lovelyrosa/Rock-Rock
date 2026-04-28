@@ -1,0 +1,17 @@
+{
+  "appid": "touristappid",
+  "projectname": "红点",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "srcMiniprogramRoot": "./",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "minifyWXML": true,
+    "minifyWXSS": true,
+    "enhance": true,
+    "ignoreUploadUnusedFiles": true
+  },
+  "condition": {}
+}

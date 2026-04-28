@@ -1,0 +1,84 @@
+<!--pages/crag-detail/crag-detail.wxml-->
+<view class="container">
+  <!-- Hero 图片 -->
+  <image class="hero-image" src="{{crag.images[0]}}" mode="aspectFill"></image>
+
+  <!-- 岩场信息卡片 -->
+  <view class="info-card">
+    <text class="crag-name">{{crag.name}}</text>
+
+    <view class="location-row">
+      <image class="location-icon" src="/images/icon-location.png" mode="aspectFit"></image>
+      <text class="location-text">{{area.name}} · {{crag.location.city}}</text>
+    </view>
+
+    <view class="stats-row">
+      <text class="stat">{{crag.routeCount}}条路线</text>
+      <text class="stat">{{crag.difficulty.min}}-{{crag.difficulty.max}}</text>
+      <view class="offline-badge" wx:if="{{crag.offline}}">
+        <text>已离线</text>
+      </view>
+      <text class="stat">{{crag.checkInCount}}人打卡</text>
+    </view>
+
+    <!-- 下载按钮 -->
+    <view class="download-btn" wx:if="{{!crag.offline}}" bindtap="onDownloadTap">
+      <image class="download-icon" src="/images/icon-download.png" mode="aspectFit"></image>
+      <text>下载</text>
+    </view>
+  </view>
+
+  <!-- 场地Tabs（仅当有场地分区时显示）-->
+  <view class="sector-tabs" wx:if="{{sectors.length > 0}}">
+    <scroll-view class="tabs-scroll" scroll-x enable-flex>
+      <view
+        class="tab-item {{currentSectorIndex === index ? 'active' : ''}}"
+        wx:for="{{sectors}}"
+        wx:key="id"
+        data-index="{{index}}"
+        bindtap="onSectorTabTap">
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 路线列表 -->
+  <view class="routes-section">
+    <view class="section-title">
+      <text>路线列表 ({{routes.length}})</text>
+    </view>
+
+    <view class="routes-list">
+      <view class="route-card" wx:for="{{routes}}" wx:key="id" bindtap="onRouteTap" data-id="{{item.id}}">
+        <!-- 路线图片占位 -->
+        <view class="route-image"></view>
+
+        <!-- 路线信息 -->
+        <view class="route-content">
+          <text class="route-name">{{item.name}}</text>
+
+          <view class="route-info">
+            <view class="difficulty-tag">
+              <text>{{item.difficulty.grade}}</text>
+            </view>
+            <text class="route-stat">{{item.type === 'sport' ? '运动攀' : item.type === 'trad' ? '传统攀' : item.type === 'boulder' ? '抱石' : item.type}}</text>
+            <text class="route-stat">{{item.length}}m</text>
+          </view>
+        </view>
+
+        <!-- 箭头 -->
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 路线列表空状态 -->
+    <view class="empty" wx:if="{{!loading && routes.length === 0}}">
+      <text>暂无路线数据</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

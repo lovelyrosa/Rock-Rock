@@ -1,0 +1,77 @@
+<!--pages/area-detail/area-detail.wxml-->
+<view class="container">
+  <!-- 顶部区域信息 -->
+  <view class="area-header">
+    <text class="area-name">{{area.name}}</text>
+    <text class="area-location">{{area.location.province}} · {{area.location.city}}</text>
+    <text class="area-count">{{crags.length}}个岩场</text>
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view class="filter-item {{currentFilter === 'all' ? 'active' : ''}}" bindtap="onFilterTap" data-filter="all">
+      <text>全部</text>
+    </view>
+    <view class="filter-item {{currentFilter === 'offline' ? 'active' : ''}}" bindtap="onFilterTap" data-filter="offline">
+      <text>已离线</text>
+    </view>
+    <view class="filter-item {{currentFilter === 'favorite' ? 'active' : ''}}" bindtap="onFilterTap" data-filter="favorite">
+      <text>收藏</text>
+    </view>
+  </view>
+
+  <!-- 岩场列表 -->
+  <view class="crags-list">
+    <view class="crag-card" wx:for="{{filteredCrags}}" wx:key="id" bindtap="onCragTap" data-id="{{item.id}}">
+      <!-- 岩场图片 -->
+      <image class="crag-image" src="{{item.images[0]}}" mode="aspectFill"></image>
+
+      <!-- 岩场信息 -->
+      <view class="crag-content">
+        <view class="crag-header">
+          <text class="crag-name">{{item.name}}</text>
+          <view class="offline-badge" wx:if="{{item.offline}}">
+            <text>已离线</text>
+          </view>
+        </view>
+
+        <text class="crag-description">{{item.description}}</text>
+
+        <view class="crag-stats">
+          <view class="stat-item">
+            <text class="stat-value">{{item.routeCount}}</text>
+            <text class="stat-label">条路线</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-value">{{item.difficulty.min}}-{{item.difficulty.max}}</text>
+            <text class="stat-label">难度</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-value">{{item.checkInCount}}</text>
+            <text class="stat-label">人打卡</text>
+          </view>
+        </view>
+
+        <!-- 标签 -->
+        <view class="crag-tags">
+          <text class="tag tag-primary" wx:for="{{item.types}}" wx:key="*this">
+            {{item === 'sport' ? '运动攀' : item === 'trad' ? '传统攀' : item === 'boulder' ? '抱石' : item}}
+          </text>
+        </view>
+      </view>
+
+      <!-- 箭头 -->
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{!loading && filteredCrags.length === 0}}">
+    <text>暂无岩场数据</text>
+  </view>
+</view>

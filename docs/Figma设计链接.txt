@@ -1,0 +1,15 @@
+红点攀岩路书小程序 - Figma 设计文件
+
+设计链接：
+https://www.figma.com/design/I3xGqzMmGV2rqAQACKaENn
+
+已完成页面：
+- MVP-01-首页
+- MVP-02-区域详情-白河
+- MVP-03-岩场详情-天门山（包含场地tabs：石头场、A区、B区、抱石区）
+
+设计特点：
+- 纯中文界面
+- Noto Sans SC 字体
+- 主题色：#F26634（橙红色）
+- 适配 iPhone X 尺寸（375x812）

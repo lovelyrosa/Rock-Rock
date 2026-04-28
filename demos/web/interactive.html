@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>红点小程序 - 场地Tabs演示</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+      background: #F8F8F8;
+      padding: 20px;
+    }
+
+    .app {
+      max-width: 375px;
+      margin: 0 auto;
+    }
+
+    /* 岩场卡片 */
+    .crag-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .crag-name {
+      font-size: 48px;
+      font-weight: 600;
+      color: #F26634;
+      margin-bottom: 8px;
+    }
+
+    .crag-area {
+      font-size: 26px;
+      color: #999999;
+      margin-bottom: 24px;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: 600;
+      color: #333333;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 22px;
+      color: #999999;
+    }
+
+    /* 场地Tabs区域 */
+    .tabs-section {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 24px 0;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 30px;
+      font-weight: 600;
+      color: #333333;
+      padding: 0 24px;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      overflow-x: auto;
+      padding: 0 24px;
+      gap: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      flex-shrink: 0;
+      padding: 16px 24px;
+      background: #F5F5F5;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      user-select: none;
+    }
+
+    .tab:hover {
+      background: #E8E8E8;
+    }
+
+    .tab.active {
+      background: #F26634;
+    }
+
+    .tab.active .tab-name,
+    .tab.active .tab-count {
+      color: #FFFFFF;
+    }
+
+    .tab-name {
+      font-size: 26px;
+      font-weight: 500;
+      color: #333333;
+      margin-bottom: 4px;
+    }
+
+    .tab-count {
+      font-size: 20px;
+      color: #999999;
+    }
+
+    /* 路线列表区域 */
+    .routes-section {
+      margin-bottom: 24px;
+    }
+
+    .route-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .route-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .route-name {
+      font-size: 30px;
+      font-weight: 500;
+      color: #333333;
+    }
+
+    .difficulty-badge {
+      background: #4CAF50;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+
+    .difficulty-text {
+      font-size: 22px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .route-meta {
+      font-size: 22px;
+      color: #999999;
+    }
+
+    /* 说明框 */
+    .info-box {
+      background: linear-gradient(135deg, #FFF9E6 0%, #FFE082 100%);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+
+    .info-title {
+      font-size: 30px;
+      font-weight: 600;
+      color: #F57C00;
+      margin-bottom: 12px;
+    }
+
+    .info-text {
+      font-size: 24px;
+      color: #F57C00;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    /* 顶部提示 */
+    .banner {
+      background: #E3F2FD;
+      border: 2px solid #2196F3;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .banner-text {
+      font-size: 24px;
+      color: #1976D2;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    function App() {
+      // 模拟数据
+      const mockCrag = {
+        name: '天门山',
+        area: '白河',
+        routeCount: 156,
+        difficulty: { min: '5.7', max: '5.13' },
+        checkInCount: 234,
+        hasSectors: true  // ⭐ 关键：控制是否显示tabs
+      };
+
+      const mockSectors = [
+        { id: 's1', name: '石头场', routeCount: 45 },
+        { id: 's2', name: 'A区', routeCount: 28 },
+        { id: 's3', name: 'B区', routeCount: 52 },
+        { id: 's4', name: '抱石区', routeCount: 31 }
+      ];
+
+      const mockRoutes = {
+        s1: [
+          { id: 'r1', name: '彩虹墙', difficulty: '5.11a', length: 25, bolts: 8 },
+          { id: 'r2', name: '龙脊', difficulty: '5.10c', length: 30, bolts: 10 }
+        ],
+        s2: [
+          { id: 'r3', name: '入门线', difficulty: '5.7', length: 15, bolts: 5 },
+          { id: 'r4', name: '新手墙', difficulty: '5.8', length: 18, bolts: 6 }
+        ],
+        s3: [
+          { id: 'r5', name: '挑战者', difficulty: '5.12a', length: 35, bolts: 12 },
+          { id: 'r6', name: '勇士', difficulty: '5.11b', length: 28, bolts: 9 }
+        ],
+        s4: [
+          { id: 'r7', name: '抱石V5', difficulty: 'V5', length: 5, bolts: 0 },
+          { id: 'r8', name: '抱石V3', difficulty: 'V3', length: 4, bolts: 0 }
+        ]
+      };
+
+      // State
+      const [currentSectorIndex, setCurrentSectorIndex] = useState(0);
+      const [routes, setRoutes] = useState(mockRoutes.s1);
+      const [showTabs, setShowTabs] = useState(true);
+
+      // ⭐ 核心功能：Tab切换
+      const handleTabClick = (index) => {
+        console.log(`🔄 切换到: ${mockSectors[index].name}`);
+        setCurrentSectorIndex(index);
+        const sectorId = mockSectors[index].id;
+        setRoutes(mockRoutes[sectorId]);
+      };
+
+      // 切换tabs显示/隐藏
+      const toggleTabs = () => {
+        setShowTabs(!showTabs);
+        console.log(`📋 Tabs ${!showTabs ? '显示' : '隐藏'}`);
+      };
+
+      return (
+        <div className="app">
+          {/* 顶部提示 */}
+          <div className="banner">
+            <div className="banner-text">
+              ✅ 红点小程序 - 场地Tabs演示版
+            </div>
+          </div>
+
+          {/* 岩场信息卡片 */}
+          <div className="crag-card">
+            <h1 className="crag-name">{mockCrag.name}</h1>
+            <p className="crag-area">📍 {mockCrag.area}</p>
+
+            <div className="stats">
+              <div className="stat">
+                <div className="stat-value">{mockCrag.routeCount}</div>
+                <div className="stat-label">条路线</div>
+              </div>
+              <div className="stat">
+                <div className="stat-value">
+                  {mockCrag.difficulty.min}~{mockCrag.difficulty.max}
+                </div>
+                <div className="stat-label">难度</div>
+              </div>
+              <div className="stat">
+                <div className="stat-value">{mockCrag.checkInCount}</div>
+                <div className="stat-label">打卡</div>
+              </div>
+            </div>
+          </div>
+
+          {/* ⭐ 场地Tabs - 可切换显示/隐藏 */}
+          {showTabs && (
+            <div className="tabs-section">
+              <h2 className="section-title">场地分区</h2>
+              <div className="tabs">
+                {mockSectors.map((sector, index) => (
+                  <div
+                    key={sector.id}
+                    className={`tab ${currentSectorIndex === index ? 'active' : ''}`}
+                    onClick={() => handleTabClick(index)}
+                  >
+                    <div className="tab-name">{sector.name}</div>
+                    <div className="tab-count">{sector.routeCount}条</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 路线列表 */}
+          <div className="routes-section">
+            <h2 className="section-title">
+              路线列表 ({routes.length}条)
+            </h2>
+
+            {routes.map((route) => (
+              <div key={route.id} className="route-card">
+                <div className="route-header">
+                  <div className="route-name">{route.name}</div>
+                  <div className="difficulty-badge">
+                    <div className="difficulty-text">{route.difficulty}</div>
+                  </div>
+                </div>
+                <div className="route-meta">
+                  {route.length}m · {route.bolts}个挂片
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* 说明文字 */}
+          <div className="info-box">
+            <h3 className="info-title">💡 核心功能说明</h3>
+            <p className="info-text">
+              1. ✅ 点击上方的场地tabs切换路线列表
+            </p>
+            <p className="info-text">
+              2. ✅ 当前选中：{mockSectors[currentSectorIndex].name}
+            </p>
+            <p className="info-text">
+              3. 🎮 <a href="#" onClick={(e) => { e.preventDefault(); toggleTabs(); }} style={{color: '#F57C00', fontWeight: 'bold'}}>
+                点击这里{showTabs ? '隐藏' : '显示'}Tabs
+              </a>
+            </p>
+            <p className="info-text">
+              4. 🔍 打开浏览器控制台(F12)查看切换日志
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+
+    console.log('🎉 红点小程序演示版加载成功！');
+    console.log('💡 试试点击场地tabs切换路线列表');
+  </script>
+</body>
+</html>

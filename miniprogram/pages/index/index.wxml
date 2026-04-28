@@ -1,0 +1,138 @@
+<!--pages/index/index.wxml-->
+<view class="container home-page">
+  <view class="hero-card">
+    <view class="hero-top">
+      <view class="hero-copy">
+        <text class="hero-kicker">北京攀岩路书</text>
+        <text class="hero-title">红点</text>
+        <text class="hero-subtitle">离线优先的岩场与路线索引，先找区域，再决定今天去哪一面墙。</text>
+      </view>
+
+      <view class="hero-badges">
+        <text class="hero-badge">离线优先</text>
+        <text class="hero-badge hero-badge-light">MVP</text>
+      </view>
+    </view>
+
+    <view class="search-entry" bindtap="onSearchTap">
+      <view class="search-mark">
+        <view class="search-mark-lens"></view>
+        <view class="search-mark-handle"></view>
+      </view>
+      <view class="search-copy">
+        <text class="search-title">搜索岩场或路线</text>
+        <text class="search-hint">按名称、区域或难度快速查找</text>
+      </view>
+    </view>
+
+    <view class="hero-stats">
+      <view class="hero-stat">
+        <text class="hero-stat-value">{{summary.areaCount}}</text>
+        <text class="hero-stat-label">区域</text>
+      </view>
+      <view class="hero-stat">
+        <text class="hero-stat-value">{{summary.loadedCragCount}}</text>
+        <text class="hero-stat-label">已录入岩场</text>
+      </view>
+      <view class="hero-stat">
+        <text class="hero-stat-value">{{summary.routeCount}}</text>
+        <text class="hero-stat-label">已覆盖路线</text>
+      </view>
+    </view>
+
+    <text class="hero-footnote">已录入 {{summary.loadedCragCount}} / {{summary.plannedCragCount}} 个规划岩场</text>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <view>
+        <text class="section-eyebrow">精选推荐</text>
+        <text class="section-title">先从这些岩场开始</text>
+      </view>
+      <text class="section-meta">按热度排序</text>
+    </view>
+
+    <scroll-view class="featured-scroll" scroll-x enable-flex>
+      <view class="featured-card" wx:for="{{recommendedCrags}}" wx:key="id" bindtap="onCragTap" data-id="{{item.id}}">
+        <view class="featured-top" style="background: {{item.areaColor}}">
+          <view class="featured-top-row">
+            <text class="featured-area">{{item.areaName}}</text>
+            <text class="featured-status">{{item.statusText}}</text>
+          </view>
+          <text class="featured-name">{{item.name}}</text>
+          <text class="featured-difficulty">{{item.difficultyText}}</text>
+        </view>
+
+        <view class="featured-body">
+          <text class="featured-location">{{item.locationText}}</text>
+          <text class="featured-desc">{{item.description}}</text>
+
+          <view class="featured-meta">
+            <text class="featured-pill">{{item.routeCountText}}</text>
+            <text class="featured-pill">{{item.checkInText}}</text>
+          </view>
+
+          <view class="featured-tags" wx:if="{{item.typeLabels.length > 0}}">
+            <text class="featured-tag" wx:for="{{item.typeLabels}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="empty empty-compact" wx:if="{{!loading && recommendedCrags.length === 0}}">
+      <text>推荐岩场数据整理中</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <view>
+        <text class="section-eyebrow">区域入口</text>
+        <text class="section-title">北京四个主要区域</text>
+      </view>
+      <text class="section-meta">按区域浏览</text>
+    </view>
+
+    <view class="area-list">
+      <view class="area-card" wx:for="{{areas}}" wx:key="id" bindtap="onAreaTap" data-id="{{item.id}}">
+        <view class="area-accent" style="background: {{item.color}}"></view>
+
+        <view class="area-main">
+          <view class="area-row">
+            <view class="area-heading">
+              <text class="area-name">{{item.name}}</text>
+              <text class="area-location">{{item.location.province}} · {{item.location.city}}</text>
+            </view>
+            <view class="area-badge">
+              <text>{{item.loadedText}}</text>
+            </view>
+          </view>
+
+          <text class="area-tagline">{{item.tagline}}</text>
+
+          <view class="area-meta">
+            <text class="area-meta-item">{{item.cragCount}}个规划岩场</text>
+            <text class="area-meta-item">{{item.routeSummary}}</text>
+          </view>
+
+          <text class="area-preview">{{item.previewText}}</text>
+        </view>
+
+        <text class="area-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="status-card" wx:if="{{!loading && summary.progressText}}">
+    <text class="status-title">当前进度</text>
+    <text class="status-text">{{summary.progressText}}</text>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && areas.length === 0}}">
+    <text>暂无区域数据</text>
+  </view>
+</view>

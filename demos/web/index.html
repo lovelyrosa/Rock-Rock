@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>红点首页预览</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      color-scheme: light;
+      --bg: #f8f8f8;
+      --card: #ffffff;
+      --text: #1f1f1f;
+      --muted: #8e8e93;
+      --brand: #f26634;
+      --brand-dark: #d94e25;
+      --brand-soft: #fff1ea;
+      --line: rgba(242, 102, 52, 0.12);
+      --shadow-lg: 0 20px 48px rgba(242, 102, 52, 0.24);
+      --shadow-md: 0 16px 36px rgba(28, 28, 28, 0.08);
+      --shadow-sm: 0 12px 28px rgba(28, 28, 28, 0.06);
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(255, 147, 104, 0.18), transparent 28%),
+        linear-gradient(180deg, #fffaf7 0%, var(--bg) 18%, var(--bg) 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif;
+      color: var(--text);
+      padding: 32px 16px 48px;
+    }
+
+    .shell {
+      width: min(100%, 430px);
+      margin: 0 auto;
+    }
+
+    .banner {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border: 1px solid rgba(242, 102, 52, 0.18);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #9f5a44;
+      font-size: 14px;
+      line-height: 1.5;
+      box-shadow: 0 8px 24px rgba(31, 31, 31, 0.04);
+      backdrop-filter: blur(10px);
+    }
+
+    .phone {
+      overflow: hidden;
+      border-radius: 36px;
+      background: var(--bg);
+      box-shadow: 0 24px 60px rgba(31, 31, 31, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .page {
+      padding: 16px 0 44px;
+    }
+
+    .hero-card {
+      margin: 0 16px 24px;
+      padding: 24px 20px 18px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, #ff9368 0%, var(--brand) 46%, var(--brand-dark) 100%);
+      box-shadow: var(--shadow-lg);
+      color: #fff;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .hero-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-kicker {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-title {
+      display: block;
+      margin-top: 12px;
+      font-size: 44px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      display: block;
+      margin-top: 14px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .hero-badge {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .hero-badge-light {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .search-entry {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 250, 247, 0.96);
+      color: #2e221e;
+    }
+
+    .search-mark {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--brand-soft);
+      flex-shrink: 0;
+    }
+
+    .search-mark-lens {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      border: 3px solid var(--brand);
+      border-radius: 50%;
+    }
+
+    .search-mark-handle {
+      position: absolute;
+      top: 25px;
+      left: 28px;
+      width: 3px;
+      height: 13px;
+      border-radius: 999px;
+      background: var(--brand);
+      transform: rotate(-45deg);
+    }
+
+    .search-title {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .search-hint {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      color: #8d6d62;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-stat {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-stat-value {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .hero-stat-label {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-footnote {
+      display: block;
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding: 0 24px;
+      margin-bottom: 14px;
+    }
+
+    .section-eyebrow {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--brand);
+    }
+
+    .section-title {
+      display: block;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-meta {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      font-size: 12px;
+      color: #a26552;
+      white-space: nowrap;
+    }
+
+    .featured-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 0 24px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .featured-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .featured-card {
+      flex: 0 0 288px;
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .featured-top {
+      padding: 18px;
+      color: #fff;
+    }
+
+    .featured-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+
+    .featured-area {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .featured-status {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .featured-name {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .featured-difficulty {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .featured-body {
+      padding: 18px;
+    }
+
+    .featured-location {
+      display: block;
+      font-size: 13px;
+      color: #8f7b73;
+    }
+
+    .featured-desc {
+      display: block;
+      min-height: 62px;
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #4e443f;
+    }
+
+    .featured-meta,
+    .featured-tags,
+    .area-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .featured-meta {
+      margin-top: 14px;
+    }
+
+    .featured-pill,
+    .featured-tag,
+    .area-meta-item {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .featured-pill {
+      background: #fff3ed;
+      color: #936555;
+    }
+
+    .featured-tags {
+      margin-top: 8px;
+    }
+
+    .featured-tag {
+      background: #f6f0ec;
+      color: #62524b;
+    }
+
+    .area-list {
+      display: grid;
+      gap: 14px;
+      padding: 0 24px;
+    }
+
+    .area-card {
+      display: flex;
+      align-items: stretch;
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .area-accent {
+      width: 8px;
+      flex-shrink: 0;
+    }
+
+    .area-main {
+      flex: 1;
+      padding: 18px;
+    }
+
+    .area-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .area-name {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .area-location {
+      display: block;
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .area-badge {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .area-tagline {
+      display: block;
+      margin-top: 14px;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #3f342f;
+    }
+
+    .area-meta {
+      margin-top: 14px;
+    }
+
+    .area-meta-item {
+      background: #f7f1ee;
+      color: #866d63;
+    }
+
+    .area-preview {
+      display: block;
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #a18d85;
+    }
+
+    .area-arrow {
+      align-self: flex-start;
+      padding: 18px 18px 0 0;
+      font-size: 32px;
+      line-height: 1;
+      color: #d2b4a7;
+    }
+
+    .status-card {
+      margin: 0 24px;
+      padding: 18px;
+      border-radius: 20px;
+      background: #fff6f2;
+      border: 1px solid var(--line);
+    }
+
+    .status-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: #a75234;
+    }
+
+    .status-text {
+      display: block;
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #8c6a5d;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="banner">
+      这是浏览器里的静态预览版，用来快速看首页布局和层级。
+      真正的交互和页面跳转还是以微信开发者工具里的小程序版本为准。
+    </div>
+
+    <div class="phone">
+      <main class="page">
+        <section class="hero-card">
+          <div class="hero-top">
+            <div class="hero-copy">
+              <span class="hero-kicker">北京攀岩路书</span>
+              <span class="hero-title">红点</span>
+              <span class="hero-subtitle">离线优先的岩场与路线索引，先找区域，再决定今天去哪一面墙。</span>
+            </div>
+
+            <div class="hero-badges">
+              <span class="hero-badge">离线优先</span>
+              <span class="hero-badge hero-badge-light">MVP</span>
+            </div>
+          </div>
+
+          <div class="search-entry">
+            <div class="search-mark">
+              <div class="search-mark-lens"></div>
+              <div class="search-mark-handle"></div>
+            </div>
+
+            <div class="search-copy">
+              <span class="search-title">搜索岩场或路线</span>
+              <span class="search-hint">按名称、区域或难度快速查找</span>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-value">4</span>
+              <span class="hero-stat-label">区域</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">8</span>
+              <span class="hero-stat-label">已录入岩场</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">693</span>
+              <span class="hero-stat-label">已覆盖路线</span>
+            </div>
+          </div>
+
+          <span class="hero-footnote">已录入 8 / 66 个规划岩场</span>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">精选推荐</span>
+              <span class="section-title">先从这些岩场开始</span>
+            </div>
+            <span class="section-meta">按热度排序</span>
+          </div>
+
+          <div class="featured-scroll">
+            <article class="featured-card">
+              <div class="featured-top" style="background:#F26634;">
+                <div class="featured-top-row">
+                  <span class="featured-area">白河</span>
+                  <span class="featured-status">4个分区</span>
+                </div>
+                <span class="featured-name">天门山</span>
+                <span class="featured-difficulty">5.7-5.13</span>
+              </div>
+              <div class="featured-body">
+                <span class="featured-location">白河 · 怀柔区</span>
+                <span class="featured-desc">白河最受欢迎的岩场之一，拥有众多经典路线。</span>
+                <div class="featured-meta">
+                  <span class="featured-pill">156条路线</span>
+                  <span class="featured-pill">234人打卡</span>
+                </div>
+                <div class="featured-tags">
+                  <span class="featured-tag">运动攀</span>
+                  <span class="featured-tag">传统攀</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="featured-card">
+              <div class="featured-top" style="background:#F26634;">
+                <div class="featured-top-row">
+                  <span class="featured-area">白河</span>
+                  <span class="featured-status">整壁浏览</span>
+                </div>
+                <span class="featured-name">秘密花园</span>
+                <span class="featured-difficulty">5.8-5.12</span>
+              </div>
+              <div class="featured-body">
+                <span class="featured-location">白河 · 怀柔区</span>
+                <span class="featured-desc">隐秘的岩场，风景优美，适合安排成轻量出行路线。</span>
+                <div class="featured-meta">
+                  <span class="featured-pill">72条路线</span>
+                  <span class="featured-pill">98人打卡</span>
+                </div>
+                <div class="featured-tags">
+                  <span class="featured-tag">运动攀</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="featured-card">
+              <div class="featured-top" style="background:#F26634;">
+                <div class="featured-top-row">
+                  <span class="featured-area">白河</span>
+                  <span class="featured-status">整壁浏览</span>
+                </div>
+                <span class="featured-name">精灵谷</span>
+                <span class="featured-difficulty">5.6-5.11</span>
+              </div>
+              <div class="featured-body">
+                <span class="featured-location">白河 · 怀柔区</span>
+                <span class="featured-desc">适合初学者的岩场，路线难度适中，适合作为入门场地。</span>
+                <div class="featured-meta">
+                  <span class="featured-pill">89条路线</span>
+                  <span class="featured-pill">167人打卡</span>
+                </div>
+                <div class="featured-tags">
+                  <span class="featured-tag">运动攀</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">区域入口</span>
+              <span class="section-title">北京四个主要区域</span>
+            </div>
+            <span class="section-meta">按区域浏览</span>
+          </div>
+
+          <div class="area-list">
+            <article class="area-card">
+              <div class="area-accent" style="background:#F26634;"></div>
+              <div class="area-main">
+                <div class="area-row">
+                  <div>
+                    <span class="area-name">白河</span>
+                    <span class="area-location">北京 · 怀柔区</span>
+                  </div>
+                  <span class="area-badge">已录入 8</span>
+                </div>
+                <span class="area-tagline">白河优先录入，适合作为 MVP 主线区域</span>
+                <div class="area-meta">
+                  <span class="area-meta-item">40个规划岩场</span>
+                  <span class="area-meta-item">最高 156 条路线</span>
+                </div>
+                <span class="area-preview">天门山 · 精灵谷 · 秘密花园</span>
+              </div>
+              <span class="area-arrow">›</span>
+            </article>
+
+            <article class="area-card">
+              <div class="area-accent" style="background:#4A90E2;"></div>
+              <div class="area-main">
+                <div class="area-row">
+                  <div>
+                    <span class="area-name">昌平</span>
+                    <span class="area-location">北京 · 昌平区</span>
+                  </div>
+                  <span class="area-badge">待录入</span>
+                </div>
+                <span class="area-tagline">近郊训练友好，适合周末短途出发</span>
+                <div class="area-meta">
+                  <span class="area-meta-item">8个规划岩场</span>
+                  <span class="area-meta-item">路线资料整理中</span>
+                </div>
+                <span class="area-preview">路线、照片与到达方式仍在补充中</span>
+              </div>
+              <span class="area-arrow">›</span>
+            </article>
+
+            <article class="area-card">
+              <div class="area-accent" style="background:#7ED321;"></div>
+              <div class="area-main">
+                <div class="area-row">
+                  <div>
+                    <span class="area-name">怀柔</span>
+                    <span class="area-location">北京 · 怀柔区</span>
+                  </div>
+                  <span class="area-badge">待录入</span>
+                </div>
+                <span class="area-tagline">峡谷线路和自然岩壁正在持续补充</span>
+                <div class="area-meta">
+                  <span class="area-meta-item">12个规划岩场</span>
+                  <span class="area-meta-item">路线资料整理中</span>
+                </div>
+                <span class="area-preview">路线、照片与到达方式仍在补充中</span>
+              </div>
+              <span class="area-arrow">›</span>
+            </article>
+
+            <article class="area-card">
+              <div class="area-accent" style="background:#F5A623;"></div>
+              <div class="area-main">
+                <div class="area-row">
+                  <div>
+                    <span class="area-name">门头沟</span>
+                    <span class="area-location">北京 · 门头沟区</span>
+                  </div>
+                  <span class="area-badge">待录入</span>
+                </div>
+                <span class="area-tagline">西部区域资料整理中，后续补足图片与导航</span>
+                <div class="area-meta">
+                  <span class="area-meta-item">6个规划岩场</span>
+                  <span class="area-meta-item">路线资料整理中</span>
+                </div>
+                <span class="area-preview">路线、照片与到达方式仍在补充中</span>
+              </div>
+              <span class="area-arrow">›</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="status-card">
+          <span class="status-title">当前进度</span>
+          <span class="status-text">北京 4 个区域中，已录入 8 个岩场，覆盖约 693 条路线。</span>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

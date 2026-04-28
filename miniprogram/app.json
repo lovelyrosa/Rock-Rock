@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/area-detail/area-detail",
+    "pages/crag-detail/crag-detail"
+  ],
+  "window": {
+    "navigationBarTitleText": "红点",
+    "navigationBarBackgroundColor": "#F26634",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F8F8F8",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

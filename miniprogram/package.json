@@ -1,0 +1,15 @@
+{
+  "name": "redpoint-miniprogram",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CI tooling for the 红点 WeChat Mini Program",
+  "scripts": {
+    "ci:doctor": "node scripts/miniprogram-ci.js doctor",
+    "ci:preview": "node scripts/miniprogram-ci.js preview",
+    "ci:preview:index": "node scripts/miniprogram-ci.js preview --page pages/index/index --out ./.ci-artifacts/preview-index-qrcode.png",
+    "ci:upload": "node scripts/miniprogram-ci.js upload"
+  },
+  "dependencies": {
+    "miniprogram-ci": "^2.1.31"
+  }
+}

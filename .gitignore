@@ -1,0 +1,51 @@
+# 系统文件
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 依赖
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# 构建产物
+dist/
+build/
+.temp/
+
+# 微信小程序
+miniprogram/node_modules/
+miniprogram/dist/
+miniprogram/.ci-artifacts/
+miniprogram/project.private.config.json
+miniprogram/.env.miniprogram-ci.local
+miniprogram/keys/
+miniprogram/*.private.key
+miniprogram/*.key
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 临时文件
+*.log
+*.tmp
+*.bak
+*.backup.*
+
+# 压缩文件（归档的除外）
+*.zip
+*.tar.gz
+!archive/*.tar.gz
